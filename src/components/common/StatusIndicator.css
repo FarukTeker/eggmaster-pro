@@ -1,0 +1,65 @@
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.status-compact {
+  gap: var(--space-1);
+}
+
+.status-dot-wrapper {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+  z-index: 1;
+}
+
+.status-dot-active {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.status-dot-ping {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid;
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+  opacity: 0;
+}
+
+@keyframes ping {
+  0% { transform: scale(0.5); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.status-label {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.status-wifi {
+  display: flex;
+  align-items: center;
+  margin-left: var(--space-1);
+}
+
+.wifi-icon {
+  display: block;
+}
+
+.wifi-bar {
+  transition: fill var(--transition-base);
+}

@@ -1,0 +1,51 @@
+/* Platform Toggle & App-level styles */
+
+.platform-toggle {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--bg-secondary);
+  border-bottom: var(--border-subtle);
+}
+
+.platform-btn {
+  padding: var(--space-2) var(--space-6);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: all var(--transition-base);
+  border: 1px solid transparent;
+}
+
+.platform-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.platform-active {
+  background: var(--bg-tertiary) !important;
+  color: var(--color-primary-light) !important;
+  border-color: rgba(245, 158, 11, 0.2) !important;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.08);
+}
+
+.watch-view-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(30, 30, 50, 0.5), var(--bg-primary));
+  min-height: 500px;
+}
+
+.app-footer {
+  text-align: center;
+  padding: var(--space-4) var(--space-6);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  border-top: var(--border-subtle);
+  background: var(--bg-secondary);
+}

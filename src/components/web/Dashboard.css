@@ -1,0 +1,291 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* --- Hero --- */
+.dashboard-hero {
+  padding: var(--space-8);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(30, 30, 50, 0.8), rgba(20, 20, 35, 0.9));
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  position: relative;
+  z-index: 1;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.hero-title {
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+  color: var(--text-secondary);
+  font-size: var(--fs-base);
+}
+
+.hero-btn {
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: var(--fs-base);
+  transition: all var(--transition-base);
+  width: fit-content;
+}
+
+.hero-btn-connect {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: var(--text-inverse);
+  box-shadow: 0 4px 15px var(--color-primary-glow);
+}
+.hero-btn-connect:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px var(--color-primary-glow);
+}
+
+.hero-btn-disconnect {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--color-error);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+.hero-btn-disconnect:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+.hero-right {
+  flex-shrink: 0;
+}
+
+.hero-egg-icon {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  background: radial-gradient(circle, var(--color-primary-glow), transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-timer {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--color-primary-light);
+}
+
+.hero-timer-label {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Steam particles */
+.steam-container {
+  position: absolute;
+  bottom: 0;
+  right: 10%;
+  width: 200px;
+  height: 100px;
+  pointer-events: none;
+}
+
+.steam-particle {
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  animation: steam 2s ease-out infinite;
+}
+
+/* --- Quick Actions --- */
+.section-title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+  color: var(--text-primary);
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+.preset-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  background: var(--bg-card);
+}
+
+.preset-card:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.preset-card:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.preset-emoji {
+  font-size: 2.5rem;
+  z-index: 1;
+}
+
+.preset-name {
+  font-weight: 600;
+  font-size: var(--fs-base);
+  color: var(--text-primary);
+  z-index: 1;
+}
+
+.preset-time {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  z-index: 1;
+}
+
+.preset-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  opacity: 0.7;
+  transition: height var(--transition-base);
+}
+
+.preset-card:hover .preset-accent {
+  height: 5px;
+  opacity: 1;
+}
+
+/* --- Sensors --- */
+.sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+.sensor-card {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sensor-icon {
+  font-size: 1.8rem;
+}
+
+.sensor-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.sensor-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+}
+
+.sensor-label {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.sensor-target {
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}
+
+.water-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.water-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow);
+}
+
+/* --- Notifications --- */
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.notification-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  animation: slideInRight 0.3s ease-out;
+}
+
+.notification-success { background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.2); }
+.notification-error { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); }
+.notification-info { background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2); }
+
+.notification-icon { font-size: 1rem; }
+.notification-message { flex: 1; font-size: var(--fs-sm); color: var(--text-primary); }
+.notification-close {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+.notification-close:hover { color: var(--text-primary); background: rgba(255,255,255,0.05); }
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .preset-grid { grid-template-columns: repeat(2, 1fr); }
+  .sensor-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .hero-content { flex-direction: column; text-align: center; }
+  .hero-left { align-items: center; }
+  .hero-title { font-size: var(--fs-2xl); }
+  .preset-grid { grid-template-columns: repeat(2, 1fr); }
+  .sensor-grid { grid-template-columns: 1fr; }
+  .dashboard-hero { padding: var(--space-6); }
+}
