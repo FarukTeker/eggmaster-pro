@@ -152,10 +152,7 @@ export function DeviceProvider({ children }) {
       dispatch({ type: 'SET_SENSOR_DATA', payload: data });
     };
     const handleCookingComplete = () => {
-      // Use the local stopCooking but check if still active to avoid double notifications
-      if (state.cooking.isActive) {
-        stopCooking();
-      }
+      stopCooking();
     };
 
     iotSimulator.on('stateChange', handleStateChange);
