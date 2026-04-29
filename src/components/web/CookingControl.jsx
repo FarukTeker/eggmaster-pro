@@ -63,14 +63,14 @@ export default function CookingControl() {
 
             {/* Steam animation */}
             <div className="cooking-steam">
-              {[...Array(8)].map((_, i) => (
+              {[1.4, 1.8, 1.2, 1.9, 1.5, 2.0, 1.3, 1.7].map((duration, i) => (
                 <div
                   key={i}
                   className="steam-dot"
                   style={{
                     left: `${15 + i * 10}%`,
                     animationDelay: `${i * 0.25}s`,
-                    animationDuration: `${1.2 + Math.random() * 0.8}s`,
+                    animationDuration: `${duration}s`,
                   }}
                 />
               ))}

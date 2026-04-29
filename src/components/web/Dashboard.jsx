@@ -14,6 +14,7 @@ export default function Dashboard({ onNavigate }) {
     connectDevice,
     disconnectDevice,
     clearNotification,
+    setPreset,
   } = useDevice();
 
   const isConnected = deviceStatus.isConnected;
@@ -71,14 +72,14 @@ export default function Dashboard({ onNavigate }) {
         {/* Steam animation when cooking */}
         {isCooking && (
           <div className="steam-container">
-            {[...Array(5)].map((_, i) => (
+            {[1.7, 1.9, 1.5, 2.1, 1.8].map((duration, i) => (
               <div
                 key={i}
                 className="steam-particle"
                 style={{
                   left: `${20 + i * 15}%`,
                   animationDelay: `${i * 0.3}s`,
-                  animationDuration: `${1.5 + Math.random()}s`,
+                  animationDuration: `${duration}s`,
                 }}
               />
             ))}
@@ -94,7 +95,7 @@ export default function Dashboard({ onNavigate }) {
             <button
               key={preset.id}
               className="preset-card glass-card"
-              onClick={() => onNavigate('cook')}
+              onClick={() => { setPreset(preset); onNavigate('cook'); }}
               disabled={!isConnected}
             >
               <span className="preset-emoji">{preset.emoji}</span>

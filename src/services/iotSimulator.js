@@ -128,6 +128,7 @@ class IoTSimulator {
         this.emit('stateChange', this.getStatus());
       }
     }, 1000);
+    this._intervals.push(coolDown);
   }
 
   // Get current status

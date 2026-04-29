@@ -22,6 +22,13 @@ export function getWifiIcon(strength) {
   return '📡';
 }
 
+export function getWifiLabel(strength) {
+  if (strength >= 80) return 'Güçlü';
+  if (strength >= 50) return 'Orta';
+  if (strength >= 20) return 'Zayıf';
+  return 'Yok';
+}
+
 export function getStateLabel(state) {
   const labels = {
     idle: 'Hazır',

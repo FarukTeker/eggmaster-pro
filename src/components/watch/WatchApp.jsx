@@ -125,7 +125,7 @@ export default function WatchApp() {
               className={`watch-status-action ${isConnected ? 'watch-dis' : ''}`}
               onClick={isConnected ? disconnectDevice : connectDevice}
             >
-              {isConnected ? 'Körüyü Kes' : 'Bağlan'}
+              {isConnected ? 'Bağlantıyı Kes' : 'Bağlan'}
             </button>
             <button className="watch-back-btn-circle" onClick={() => setWatchView('home')}>
               ←
